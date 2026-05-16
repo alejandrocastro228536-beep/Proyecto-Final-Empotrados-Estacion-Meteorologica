@@ -1,88 +1,156 @@
-# 🌦️ Estación Meteorológica Inteligente con ESP32
-## Predicción de Temperatura mediante Regresión Lineal
+# Estación Meteorológica ESP32 con Predicción de Temperatura
 
-Proyecto final de **Sistemas Empotrados** desarrollado con un **ESP32** como estación meteorológica inteligente capaz de:
+Estación meteorológica basada en **ESP32** que mide temperatura, humedad y luz,
+y **predice la temperatura a 2 y 5 minutos** aplicando regresión lineal por
+mínimos cuadrados. Todos los datos —incluidas las predicciones— se visualizan
+en tiempo real desde un **dashboard web** servido por el propio ESP32.
 
-- Medir temperatura, humedad e intensidad lumínica
-- Servir un dashboard web en tiempo real
-- Mostrar gráficas dinámicas
-- Generar alertas mediante LEDs y buzzer
-- Calcular predicciones de temperatura mediante regresión lineal
-
-El sistema funciona completamente de forma autónoma utilizando un único ESP32 conectado a WiFi.
+> Proyecto desarrollado para la asignatura de **Sistemas Empotrados**
+> (Proyecto Final — Predicción de Temperatura con Regresión Lineal).
 
 ---
 
-# 📑 Tabla de Contenido
+## Características
 
-- [📌 Descripción General](#-descripción-general)
-- [🎯 Objetivos del Proyecto](#-objetivos-del-proyecto)
-- [🧠 Regresión Lineal](#-regresión-lineal)
-- [🛠️ Materiales Utilizados](#️-materiales-utilizados)
-- [🔌 Diagrama de Conexión](#-diagrama-de-conexión)
-- [🌐 Arquitectura del Sistema](#-arquitectura-del-sistema)
-- [📚 Librerías Utilizadas](#-librerías-utilizadas)
-- [🚀 Instalación y Configuración](#-instalación-y-configuración)
-- [📊 Dashboard Web](#-dashboard-web)
-- [📈 Sistema de Predicción](#-sistema-de-predicción)
-- [🚨 Sistema de Alertas](#-sistema-de-alertas)
-- [📡 API JSON](#-api-json)
-- [🧪 Pruebas Realizadas](#-pruebas-realizadas)
-- [⚠️ Problemas Encontrados](#️-problemas-encontrados)
-- [🔮 Mejoras Futuras](#-mejoras-futuras)
-- [📷 Evidencias](#-evidencias)
-- [👨‍💻 Autor](#-autor)
-- [📄 Licencia](#-licencia)
+- Lectura de **temperatura y humedad** (DHT11) y **luz ambiental** (LDR).
+- **Predicción de temperatura** a 2 y 5 minutos mediante regresión lineal
+  sobre las últimas 10 lecturas.
+- **Dashboard web** servido por el ESP32, accesible desde cualquier navegador
+  en la misma red WiFi (PC o móvil).
+- Gráficas en tiempo real de clima y luz.
+- **Tabla de historial** de lecturas con sus predicciones.
+- Indicador de **tendencia** (subiendo / bajando / estable) según la pendiente.
+- Sistema de **alertas** con LEDs y buzzer, y **umbrales configurables**
+  desde la propia página.
 
 ---
 
-# 📌 Descripción General
+## Hardware necesario
 
-Este proyecto consiste en una estación meteorológica inteligente basada en ESP32 que permite monitorear variables ambientales desde cualquier navegador conectado a la misma red WiFi.
+| Componente | Pin ESP32 |
+|------------|-----------|
+| DHT11 — DATA | GPIO 4 |
+| LDR (fotorresistencia) | GPIO 34 |
+| LED verde | GPIO 33 |
+| LED amarillo | GPIO 26 |
+| LED rojo | GPIO 25 |
+| Buzzer | GPIO 19 |
 
-El sistema captura datos de:
-
-- Temperatura
-- Humedad
-- Intensidad de luz
-
-y los presenta mediante una interfaz web moderna con gráficas dinámicas y predicciones de temperatura obtenidas mediante regresión lineal.
-
-A diferencia de otros proyectos similares, esta implementación integra:
-
-✅ Procesamiento estadístico embebido  
-✅ Dashboard web interactivo  
-✅ Sistema de alertas físicas  
-✅ Historial de lecturas  
-✅ Predicción de temperatura en tiempo real  
+El DHT11 se alimenta con 3.3 V y GND.
 
 ---
 
-# 🎯 Objetivos del Proyecto
+## Arquitectura
 
-## Objetivo General
+```
+        DHT11 + LDR
+            │
+      ┌─────▼──────┐
+      │   ESP32    │  ──── WiFi ────►  Navegador (PC / móvil)
+      │ servidor   │                  http://<IP-del-ESP32>
+      │   web      │
+      └────────────┘
+```
 
-Desarrollar una estación meteorológica inteligente utilizando ESP32 capaz de monitorear y predecir el comportamiento de la temperatura mediante técnicas de regresión lineal.
-
----
-
-## Objetivos Específicos
-
-- Implementar lectura de sensores ambientales
-- Crear un servidor web embebido
-- Visualizar datos en tiempo real
-- Aplicar regresión lineal por mínimos cuadrados
-- Generar predicciones futuras
-- Implementar un sistema de alertas
-- Desarrollar una interfaz web intuitiva
+Un único ESP32 lee sus sensores, calcula la regresión y sirve el dashboard.
+No requiere router externo más allá de la red WiFi para conectar el navegador,
+ni un segundo dispositivo.
 
 ---
 
-# 🧠 Regresión Lineal
+## Requisitos de software
 
-El proyecto implementa regresión lineal por mínimos cuadrados utilizando las últimas 10 muestras de temperatura.
+- [Arduino IDE](https://www.arduino.cc/en/software)
+- Soporte para placas ESP32 instalado en el IDE
+- Librerías (Gestor de librerías de Arduino):
+  - **DHT sensor library** (Adafruit)
+  - **Adafruit Unified Sensor**
 
-La ecuación utilizada es:
+---
 
-```math
-ŷ = mx + b
+## Instalación y uso
+
+1. Clonar el repositorio:
+   ```bash
+   git clone https://github.com/<tu-usuario>/<tu-repo>.git
+   ```
+2. Abrir `Estacion_Meteorologica_Predictiva.ino` en Arduino IDE.
+3. Editar las credenciales de la red WiFi en el código:
+   ```cpp
+   const char* WIFI_SSID = "TU_RED";
+   const char* WIFI_PASS = "TU_CONTRASEÑA";
+   ```
+4. Seleccionar la placa **ESP32 Dev Module** y el puerto COM correcto.
+5. Subir el sketch.
+6. Abrir el **Monitor Serie a 115200 baudios** y anotar la dirección IP
+   que muestra el ESP32 al conectarse a la red.
+7. Abrir esa IP en el navegador: `http://<IP-del-ESP32>`.
+
+---
+
+## ¿Cómo funciona la predicción?
+
+El ESP32 guarda las **últimas 10 lecturas** de temperatura y ajusta la recta
+que mejor se adapta a ellas mediante **mínimos cuadrados**:
+
+```
+ŷ = m · x + b
+```
+
+- `m` (pendiente): indica la tendencia de la temperatura.
+- `b` (intercepto): valor de la recta en el instante inicial.
+
+La predicción consiste en evaluar esa recta en un instante futuro
+(`x` correspondiente a 2 o 5 minutos):
+
+```
+ŷ_futuro = m · x_futuro + b
+```
+
+Como la ventana de datos es corta, la predicción a varios minutos es una
+**extrapolación** y resulta sensible a cambios bruscos de temperatura.
+
+---
+
+## Estructura del repositorio
+
+```
+.
+├── Estacion_ESP32_Actividad_15.ino   # Sketch principal (incluye el dashboard web embebido)
+└── README.md
+```
+
+---
+
+## Datos que expone el ESP32
+
+El endpoint `/datos` devuelve un JSON con las lecturas y la regresión:
+
+```json
+{
+  "temp": 25.3, "hum": 60.1, "luz": 1800, "estado": 0,
+  "m": 0.0123, "b": 24.10,
+  "pred_2min": 25.5, "pred_5min": 25.9,
+  "n": 10, "seq": 142
+}
+```
+
+---
+
+## Tecnologías
+
+- **C++ / Arduino framework** para el firmware del ESP32
+- **WebServer** (ESP32) para servir el dashboard
+- **HTML + Bootstrap 5 + Chart.js** para la interfaz web
+- **Regresión lineal por mínimos cuadrados** para la predicción
+
+---
+
+## Autor
+
+Proyecto de la asignatura de Sistemas Empotrados.
+Alejandro Castro Valenzuela 00000228536
+
+## Licencia
+
+Uso académico.
