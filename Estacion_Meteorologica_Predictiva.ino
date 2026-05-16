@@ -1,18 +1,9 @@
 /*
  * ============================================================
  * ESTACIÓN METEOROLÓGICA ESP32 CON SERVIDOR WEB
- * + ACTIVIDAD 15: PREDICCIÓN DE TEMPERATURA CON REGRESIÓN LINEAL
+ * + Proyecto Final: PREDICCIÓN DE TEMPERATURA CON REGRESIÓN LINEAL
  * ============================================================
  *
- * Se conserva toda la funcionalidad original (WiFi, servidor web,
- * DHT11, LDR, LEDs, buzzer, umbrales). NO se usa ESP-NOW: los datos
- * para la regresión vienen del DHT11 local de esta misma placa.
- *
- * AGREGADO PARA LA ACTIVIDAD 15:
- *   - calcularRegresion(): recta de mínimos cuadrados sobre las
- *     últimas 10 lecturas de temperatura  (Implementaciones 1 y 2).
- *   - Predicciones de temperatura a 2 y 5 minutos (Implementación 3).
- *   - Tabla de historial de lecturas en la página (Implementación 4).
  *
  * Todo se visualiza en tiempo real en la página servida por el ESP32.
  * ============================================================
@@ -26,8 +17,8 @@
 // WIFI
 // ============================================================
 
-const char* WIFI_SSID = "INFINITUM6496_2.4";  // <-- CAMBIA ESTO
-const char* WIFI_PASS = "9gA7VcA7Nh";         // <-- CAMBIA ESTO
+const char* WIFI_SSID = "Nombre_de_tu_red";  //            <-- CAMBIA ESTO
+const char* WIFI_PASS = "Contraseña_de_tu_red";         // <-- CAMBIA ESTO
 
 // ============================================================
 // PINES
@@ -73,7 +64,7 @@ enum Estado {
 Estado estado = EST_OK;
 
 // ============================================================
-// REGRESIÓN LINEAL  (Actividad 15)
+// REGRESIÓN LINEAL 
 // ============================================================
 
 #define N_MUESTRAS 10              // ventana de regresión: últimas 10 lecturas
@@ -948,7 +939,7 @@ void actualizarSalidas() {
 }
 
 // ============================================================
-// REGRESIÓN LINEAL  (Actividad 15)
+// REGRESIÓN LINEAL  
 // ============================================================
 
 // Inserta una nueva temperatura en el buffer de las últimas 10 lecturas.
@@ -1097,7 +1088,7 @@ void loop() {
 
     actualizarSalidas();
 
-    // --- Regresion lineal (Actividad 15) ---
+    // --- Regresion lineal ---
     agregarMuestra(temperatura);   // guarda la nueva temperatura en el buffer
     calcularRegresion();           // recalcula m, b y las predicciones
     totalLecturas++;               // contador total (identifica cada muestra)
