@@ -1,55 +1,88 @@
-# 🌦️ Estación Meteorológica ESP32 con Servidor Web
+# 🌦️ Estación Meteorológica Inteligente con ESP32
+## Predicción de Temperatura mediante Regresión Lineal
 
-Proyecto final de Sistemas Empotrados utilizando un ESP32 como estación meteorológica inteligente con monitoreo en tiempo real mediante una interfaz web.
+Proyecto final de **Sistemas Empotrados** desarrollado con un **ESP32** como estación meteorológica inteligente capaz de:
 
----
+- Medir temperatura, humedad e intensidad lumínica
+- Servir un dashboard web en tiempo real
+- Mostrar gráficas dinámicas
+- Generar alertas mediante LEDs y buzzer
+- Calcular predicciones de temperatura mediante regresión lineal
 
-# 📌 Características
-
-✅ Lectura de temperatura y humedad con DHT11  
-✅ Lectura de intensidad lumínica con LDR  
-✅ Dashboard web en tiempo real  
-✅ Gráficas dinámicas con Chart.js  
-✅ Configuración de umbrales desde navegador  
-✅ Sistema de alertas con LEDs y buzzer  
-✅ Comunicación WiFi  
-✅ Monitor serial para depuración  
+El sistema funciona completamente de forma autónoma utilizando un único ESP32 conectado a WiFi.
 
 ---
 
-# 🛠️ Materiales Utilizados
+# 📑 Tabla de Contenido
 
-- 1 ESP32 Dev Module
-- 1 Sensor DHT11
-- 1 Módulo LDR
-- 1 LED Rojo
-- 1 LED Amarillo
-- 1 LED Verde
-- 3 Resistencias de 220 Ohms
-- 1 Buzzer
-- Protoboard
-- Cables Jumper
-- Cable USB
-- Computadora con Arduino IDE
-
----
-
-# 🔌 Conexiones
-
-| Componente | GPIO ESP32 |
-|---|---|
-| DHT11 DATA | GPIO 4 |
-| LDR AO | GPIO 34 |
-| LED Rojo | GPIO 25 |
-| LED Amarillo | GPIO 26 |
-| LED Verde | GPIO 33 |
-| Buzzer | GPIO 19 |
+- [📌 Descripción General](#-descripción-general)
+- [🎯 Objetivos del Proyecto](#-objetivos-del-proyecto)
+- [🧠 Regresión Lineal](#-regresión-lineal)
+- [🛠️ Materiales Utilizados](#️-materiales-utilizados)
+- [🔌 Diagrama de Conexión](#-diagrama-de-conexión)
+- [🌐 Arquitectura del Sistema](#-arquitectura-del-sistema)
+- [📚 Librerías Utilizadas](#-librerías-utilizadas)
+- [🚀 Instalación y Configuración](#-instalación-y-configuración)
+- [📊 Dashboard Web](#-dashboard-web)
+- [📈 Sistema de Predicción](#-sistema-de-predicción)
+- [🚨 Sistema de Alertas](#-sistema-de-alertas)
+- [📡 API JSON](#-api-json)
+- [🧪 Pruebas Realizadas](#-pruebas-realizadas)
+- [⚠️ Problemas Encontrados](#️-problemas-encontrados)
+- [🔮 Mejoras Futuras](#-mejoras-futuras)
+- [📷 Evidencias](#-evidencias)
+- [👨‍💻 Autor](#-autor)
+- [📄 Licencia](#-licencia)
 
 ---
 
-# 📶 Configuración WiFi
+# 📌 Descripción General
 
-Antes de subir el código modifica:
+Este proyecto consiste en una estación meteorológica inteligente basada en ESP32 que permite monitorear variables ambientales desde cualquier navegador conectado a la misma red WiFi.
 
-const char* WIFI_SSID = "TU_WIFI";
-const char* WIFI_PASS = "TU_PASSWORD";
+El sistema captura datos de:
+
+- Temperatura
+- Humedad
+- Intensidad de luz
+
+y los presenta mediante una interfaz web moderna con gráficas dinámicas y predicciones de temperatura obtenidas mediante regresión lineal.
+
+A diferencia de otros proyectos similares, esta implementación integra:
+
+✅ Procesamiento estadístico embebido  
+✅ Dashboard web interactivo  
+✅ Sistema de alertas físicas  
+✅ Historial de lecturas  
+✅ Predicción de temperatura en tiempo real  
+
+---
+
+# 🎯 Objetivos del Proyecto
+
+## Objetivo General
+
+Desarrollar una estación meteorológica inteligente utilizando ESP32 capaz de monitorear y predecir el comportamiento de la temperatura mediante técnicas de regresión lineal.
+
+---
+
+## Objetivos Específicos
+
+- Implementar lectura de sensores ambientales
+- Crear un servidor web embebido
+- Visualizar datos en tiempo real
+- Aplicar regresión lineal por mínimos cuadrados
+- Generar predicciones futuras
+- Implementar un sistema de alertas
+- Desarrollar una interfaz web intuitiva
+
+---
+
+# 🧠 Regresión Lineal
+
+El proyecto implementa regresión lineal por mínimos cuadrados utilizando las últimas 10 muestras de temperatura.
+
+La ecuación utilizada es:
+
+```math
+ŷ = mx + b
